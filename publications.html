@@ -92,16 +92,27 @@
       <li>
         <div class="pub-preview"><abbr class="badge" title="Project report">Report</abbr></div>
         <div class="pub-body">
-          <div class="pub-title">Robot Imitation Learning: A Data Efficiency Study with Action Chunking Transformers</div>
-          <div class="pub-authors"><span class="me">Harsh Sharma</span></div>
+          <div class="pub-title">How Much of the 4-bit Byte Saving Becomes Speed? A Controlled Study of INT4 Weight-Only Kernels for LLM Decoding</div>
+          <div class="pub-authors"><span class="me">Harsh Sharma</span>, Soorya Narayanan Venkat Ramanujam, Surendira Balaji Natarajan</div>
           <div class="pub-venue">Graduate research project, University of Southern California</div>
           <div class="pub-links">
-            <button data-toggle="abs-act" aria-expanded="false">Abs</button>
+            <button data-toggle="abs-int4" aria-expanded="false">Abs</button>
           </div>
-          <div class="pub-hidden abstract" id="abs-act">
-            Trained a PPO expert to 98% success on simulated Franka Panda cube lifting and collected 110 demonstrations. Nine ACT
-            policies trained on 25, 50, and 100 demos raised mean success from 14% to 69% across 100 unseen starts. Uncorrected
-            missed grasps remained a key failure mode, showing that similarity to training demonstrations alone did not ensure success.
+          <div class="pub-hidden abstract" id="abs-int4">
+            Autoregressive decoding of large language models (LLMs) is dominated by matrix multiplications whose cost, at small
+            batch sizes, is set by the bytes of weights read from memory. Weight-only INT4 quantization reduces those bytes by up
+            to 3.9&times;, yet the speedup a kernel actually delivers depends on how well it parallelizes, unpacks and reuses data.
+            We measure this gap in a controlled study on an NVIDIA A100. Ten implementations, namely cuBLAS in FP16 and BF16, two
+            production INT4 kernels (Marlin and TorchAO), and six kernels of our own written in Triton and CUDA, run behind one
+            interface on the four linear-layer shapes of Llama-3-8B, nine batch sizes (1&ndash;256 tokens) and three quantization
+            group sizes, for 1,080 correctness-checked measurements. At one token, INT4 is 1.5&ndash;3.1&times; faster than cuBLAS
+            FP16 (Marlin) and our hand-written CUDA kernel 1.5&ndash;2.2&times;, well short of the 3.9&times; byte reduction. A
+            fixed-cost bandwidth model and a roofline analysis attribute the gap to a per-call cost of roughly 8&ndash;11&nbsp;&mu;s,
+            on-the-fly unpacking, and insufficient parallel work for the GPU's 108 streaming multiprocessors: split-K alone
+            accelerates our Triton kernel by 2.8&times;. The advantage shrinks with batch size, and at 256 tokens 16-bit cuBLAS is
+            fastest on every layer. On real Llama-3-8B weights, all 1,944 kernel checks pass: rounding to 4 bits changes layer
+            outputs by 10&ndash;15%, whereas the FP16 kernels add about 0.02%. We also show that flushing the L2 cache by writing,
+            a common benchmarking shortcut, inflates measured latency by up to 1.65&times;.
           </div>
         </div>
       </li>
